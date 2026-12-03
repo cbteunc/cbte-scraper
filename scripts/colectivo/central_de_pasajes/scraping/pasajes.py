@@ -7,11 +7,13 @@ logger = logging.getLogger('root')
 def obtener_precios_pasajes(data):
     viajes = []
     for trip in data:
+        item = trip.get('item')
+
         viaje = {
-            'Origen': trip.get('departureBusStop', {}).get('name', ''),
-            'Destino': trip.get('arrivalBusStop', {}).get('name', ''),
-            'Empresa': trip.get('provider', {}).get('name', ''),
-            'Precio': trip.get('offers', {}).get('lowPrice', '')
+            'Origen': item.get('departureBusStop', {}).get('name', ''),
+            'Destino': item.get('arrivalBusStop', {}).get('name', ''),
+            'Empresa': item.get('provider', {}).get('name', ''),
+            'Precio': item.get('offers', {}).get('price', '')
         }
 
         viajes.append(viaje)

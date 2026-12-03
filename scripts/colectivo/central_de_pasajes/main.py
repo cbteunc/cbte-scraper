@@ -27,7 +27,7 @@ def main():
         
         if input_hidden and input_hidden.has_attr('value'):
             json_str = html.unescape(input_hidden['value'])
-            data = json.loads(json_str)
+            data = json.loads(json_str).get("itemListElement")
             dict_info_pasajes = obtener_precios_pasajes(data)
             dict_en_excel(dict_info_pasajes, lugar_formateado)
         else:
